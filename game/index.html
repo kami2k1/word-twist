@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Twist — twist one word into another</title>
+<meta name="description" content="Word Twist: a small word game with a fresh twist. Change, add, drop, swap or flip one word into another — reach the target in par steps or fewer.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <span class="logo">WORD<span class="logo-twist">TWIST</span></span>
+    <span class="top-stats">
+      <span class="top-stat">Score <b id="score">0</b></span>
+      <span class="top-stat">Best <b id="best">0</b></span>
+      <button class="btn small" id="sound-btn" data-action="sound">🔊 Sound on</button>
+      <button class="btn small" data-action="quit">Menu</button>
+    </span>
+  </header>
+  <main id="screen" aria-live="polite"></main>
+  <footer id="foot">
+    Word Twist — 35 puzzles, 3 tiers, one twist at a time. No network, no sign-up, no ads.
+  </footer>
+</div>
+<noscript><p style="text-align:center;padding:2em">Word Twist needs JavaScript to play — it runs entirely in your browser, offline.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

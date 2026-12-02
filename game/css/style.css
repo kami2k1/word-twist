@@ -1,0 +1,470 @@
+/* WORD TWIST — the look: warm paper, dark ink, one bright twist at a time.
+   System fonts only, so the game needs no network and no downloads. */
+
+:root {
+  --paper: #f7f1e3;
+  --paper-2: #fffdf6;
+  --ink: #22303c;
+  --ink-soft: #5a6b78;
+  --line: #d8cdb4;
+  --amber: #e8a33d;
+  --amber-dark: #b97d1e;
+  --green: #2e7d4f;
+  --green-soft: #dff0e4;
+  --red: #b3372f;
+  --red-soft: #f7e0de;
+  --blue: #2f6fb2;
+  --purple: #7a4fa3;
+  --magenta: #b3375f;
+  --orange: #b3541e;
+  --shadow: 0 2px 0 rgba(34, 48, 60, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+#app {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- top bar ---- */
+
+#topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 10px;
+  border-bottom: 3px solid var(--ink);
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+.logo-twist {
+  color: var(--amber-dark);
+  font-style: italic;
+  margin-left: 2px;
+}
+
+.top-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.top-stat {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.top-stat b { color: var(--ink); font-size: 16px; }
+
+#screen { flex: 1; }
+
+#foot {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 13px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- buttons ---- */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn {
+  background: var(--paper-2);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+.btn:hover { background: #efe6cf; }
+.btn:active { transform: translateY(1px); box-shadow: none; }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+
+.big-btn {
+  display: block;
+  margin: 12px auto 4px;
+  background: var(--amber);
+  color: #231a05;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 14px 30px;
+  font-size: 20px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 rgba(34, 48, 60, 0.35);
+}
+
+.big-btn:hover { background: #f0b45a; }
+.big-btn:active { transform: translateY(2px); box-shadow: none; }
+
+/* ---- start screen ---- */
+
+.screen { padding: 12px 0 8px; }
+
+.title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 48px;
+  line-height: 0.95;
+  text-align: center;
+  margin: 8px 0 4px;
+  letter-spacing: 2px;
+}
+
+.title .twist-word {
+  color: var(--amber-dark);
+  font-style: italic;
+}
+
+.tagline {
+  text-align: center;
+  font-size: 18px;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+
+/* Five twist cards in one row on a desktop-width screen, so the whole start
+   screen (rules, how-to, tiers, PLAY) fits a 720px-tall window; they wrap to
+   roomier cards on narrow screens (see the media query below). */
+.twists {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.twist-card {
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-left-width: 8px;
+  border-radius: 12px;
+  padding: 8px 10px;
+  box-shadow: var(--shadow);
+}
+
+.twist-change { border-left-color: var(--blue); }
+.twist-add { border-left-color: var(--green); }
+.twist-drop { border-left-color: var(--orange); }
+.twist-swap { border-left-color: var(--purple); }
+.twist-flip { border-left-color: var(--magenta); }
+
+.twist-name {
+  font-weight: 900;
+  letter-spacing: 1px;
+  font-size: 16px;
+}
+
+.twist-rule { font-size: 13px; margin: 3px 0; }
+.twist-example {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.howto {
+  background: var(--paper-2);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 18px;
+  margin-bottom: 14px;
+}
+
+.howto h2 {
+  margin: 0 0 4px;
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.howto ol { margin: 0; padding-left: 22px; }
+.howto li { margin: 2px 0; }
+.controls { font-size: 13.5px; color: var(--ink-soft); margin: 8px 0 0; }
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.tier-card {
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tier-card:hover { background: #efe6cf; }
+.tier-num { font-size: 12px; font-weight: 700; color: var(--amber-dark); letter-spacing: 1px; }
+.tier-name { font-family: Georgia, serif; font-size: 20px; font-weight: 900; }
+.tier-tag { font-size: 13px; color: var(--ink-soft); }
+.tier-count { font-size: 12.5px; font-weight: 700; margin-top: 4px; }
+
+.best-line { text-align: center; color: var(--ink-soft); font-size: 14px; }
+
+/* ---- play screen ---- */
+
+.play-top {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.pill {
+  background: var(--paper-2);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13.5px;
+}
+
+.pill b { font-size: 15px; }
+
+.timer.low {
+  border-color: var(--red);
+  color: var(--red);
+  font-weight: 900;
+}
+
+.twist-banner {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  background: var(--paper-2);
+  border-left-width: 10px;
+}
+
+.twist-banner .twist-name.big { font-size: 22px; }
+
+.journey {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.journey-arrow {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--amber-dark);
+}
+
+.journey-par {
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.chain {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 10px;
+  min-height: 40px;
+}
+
+.chain-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chain-label {
+  width: 52px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+}
+
+.tiles { display: inline-flex; gap: 5px; }
+
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-size: 23px;
+  font-weight: 900;
+  box-shadow: var(--shadow);
+}
+
+.tile.big { width: 48px; height: 48px; font-size: 28px; }
+.tile.lit { background: #ffe1a8; border-color: var(--amber-dark); }
+.tile.input-tile { background: #fff8e6; border-style: dashed; }
+.tile.input-tile.caret { animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+
+.input-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  min-height: 46px;
+  margin-bottom: 6px;
+}
+
+.feedback {
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  min-height: 24px;
+  margin: 4px 0 8px;
+}
+
+.feedback.good { color: var(--green); }
+.feedback.bad { color: var(--red); }
+.feedback.info { color: var(--ink-soft); }
+
+.keyboard { margin-bottom: 10px; }
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.key {
+  min-width: 34px;
+  height: 38px;
+  padding: 0 8px;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+}
+
+.key:hover { background: #efe6cf; }
+.key:active { transform: translateY(1px); box-shadow: none; }
+.key.wide { min-width: 110px; font-size: 14px; }
+.key.enter { background: var(--amber); }
+
+.play-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---- win screens ---- */
+
+/* The solved chain can be 5 rows tall, so its tiles run smaller than the
+   play screen's — this keeps the breakdown and the buttons on one screen. */
+.win .tile { width: 34px; height: 34px; font-size: 20px; }
+.win .chain { gap: 4px; margin-bottom: 8px; }
+
+.win-title {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  text-align: center;
+  margin: 6px 0 2px;
+}
+
+.win-sub {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.stars {
+  text-align: center;
+  font-size: 38px;
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+}
+
+.star { color: #cfc4a8; }
+.star.on { color: var(--amber-dark); text-shadow: 0 2px 0 rgba(34, 48, 60, 0.25); }
+
+.breakdown {
+  margin: 0 auto 12px;
+  border-collapse: collapse;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 16px;
+}
+
+.breakdown td {
+  padding: 5px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.breakdown td:last-child { text-align: right; font-weight: 900; }
+.breakdown tr.total td {
+  border-bottom: none;
+  background: #fdf3d7;
+  font-size: 18px;
+}
+
+.win-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.win-actions .big-btn { margin: 0; }
+
+@media (max-width: 560px) {
+  .title { font-size: 40px; }
+  .twists { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .tiers { grid-template-columns: 1fr; }
+  .tile { width: 34px; height: 34px; font-size: 19px; }
+  .tile.big { width: 42px; height: 42px; font-size: 24px; }
+  .key { min-width: 28px; height: 38px; font-size: 14px; }
+  .key.wide { min-width: 88px; }
+  .win-title { font-size: 32px; }
+}
