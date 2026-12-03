@@ -61,6 +61,7 @@ export const PUZZLES = [
   { tier: 1, start: "STAR", target: "RATS", twist: "FLIP", par: 1, solution: ["STAR", "RATS"] },
   { tier: 1, start: "DRAW", target: "WARD", twist: "FLIP", par: 1, solution: ["DRAW", "WARD"] },
   { tier: 1, start: "TIME", target: "EMIT", twist: "FLIP", par: 1, solution: ["TIME", "EMIT"] },
+  { tier: 1, start: "SAND", target: "LAND", twist: "CHANGE", par: 1, solution: ["SAND", "LAND"] },
 
   // ---- Tier 2 · Twisty ----
   { tier: 2, start: "EAR", target: "BEARD", twist: "ADD", par: 2, solution: ["EAR", "BEAR", "BEARD"] },
@@ -74,6 +75,8 @@ export const PUZZLES = [
   { tier: 2, start: "LIST", target: "SLIT", twist: "SWAP", par: 2, solution: ["LIST", "SILT", "SLIT"] },
   { tier: 2, start: "DEMO", target: "MODE", twist: "SWAP", par: 2, solution: ["DEMO", "DOME", "MODE"] },
   { tier: 2, start: "CARE", target: "RACE", twist: "SWAP", par: 1, solution: ["CARE", "RACE"] },
+  { tier: 2, start: "OLD", target: "GOLD", twist: "ADD", par: 1, solution: ["OLD", "GOLD"] },
+  { tier: 2, start: "NOTE", target: "TONE", twist: "SWAP", par: 1, solution: ["NOTE", "TONE"] },
 
   // ---- Tier 3 · Master ----
   // CHANGE puzzles verified by BFS over the dictionary: each solution is a
@@ -92,6 +95,8 @@ export const PUZZLES = [
   { tier: 3, start: "MOOD", target: "DOOM", twist: "FLIP", par: 1, solution: ["MOOD", "DOOM"] },
   { tier: 3, start: "DEER", target: "REED", twist: "FLIP", par: 1, solution: ["DEER", "REED"] },
   { tier: 3, start: "WOLF", target: "FLOW", twist: "FLIP", par: 1, solution: ["WOLF", "FLOW"] },
+  { tier: 3, start: "BOOK", target: "FISH", twist: "CHANGE", par: 6, solution: ["BOOK", "BOOT", "LOOT", "LOST", "LIST", "FIST", "FISH"] },
+  { tier: 3, start: "MOON", target: "STAR", twist: "CHANGE", par: 6, solution: ["MOON", "BOON", "BOOT", "BOAT", "BOAR", "SOAR", "STAR"] },
 ];
 
 /** Puzzles of one tier, in play order. */

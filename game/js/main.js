@@ -26,6 +26,9 @@ function act(action, el) {
     case "hint":
       game.hint();
       break;
+    case "undo":
+      game.undoStep();
+      break;
     case "skip":
       game.skipPuzzle();
       break;
@@ -75,6 +78,8 @@ document.addEventListener("keydown", (event) => {
       game.typeLetter(event.key);
     } else if (event.key === "h" || event.key === "H") {
       game.hint();
+    } else if (event.key === "u" || event.key === "U") {
+      game.undoStep();
     } else if (event.key === "Escape") {
       game.quitToMenu();
     }

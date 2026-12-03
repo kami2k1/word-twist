@@ -109,6 +109,8 @@ button {
 }
 
 .btn:hover { background: #efe6cf; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn:disabled:hover { background: var(--paper-2); }
 .btn:active { transform: translateY(1px); box-shadow: none; }
 .btn.small { padding: 5px 10px; font-size: 13px; }
 
@@ -119,8 +121,8 @@ button {
   color: #231a05;
   border: 3px solid var(--ink);
   border-radius: 14px;
-  padding: 14px 30px;
-  font-size: 20px;
+  padding: 12px 30px;
+  font-size: 19px;
   font-weight: 900;
   box-shadow: 0 4px 0 rgba(34, 48, 60, 0.35);
 }
@@ -130,14 +132,14 @@ button {
 
 /* ---- start screen ---- */
 
-.screen { padding: 12px 0 8px; }
+.screen { padding: 10px 0 8px; }
 
 .title {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 48px;
+  font-size: 40px;
   line-height: 0.95;
   text-align: center;
-  margin: 8px 0 4px;
+  margin: 4px 0 4px;
   letter-spacing: 2px;
 }
 
@@ -150,8 +152,27 @@ button {
   text-align: center;
   font-size: 18px;
   color: var(--ink-soft);
-  margin: 0 0 14px;
+  margin: 0 0 8px;
 }
+
+/* One real ladder on the cover: COLD becomes WARM, one lit letter a step. */
+.ladder-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px 12px;
+  box-shadow: var(--shadow);
+}
+
+.ladder-demo .tile.small { width: 26px; height: 26px; font-size: 16px; }
+
+.ladder-arrow { font-weight: 900; color: var(--amber-dark); font-size: 18px; }
 
 /* Five twist cards in one row on a desktop-width screen, so the whole start
    screen (rules, how-to, tiers, PLAY) fits a 720px-tall window; they wrap to
@@ -160,7 +181,7 @@ button {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .twist-card {
@@ -168,7 +189,7 @@ button {
   border: 2px solid var(--ink);
   border-left-width: 8px;
   border-radius: 12px;
-  padding: 8px 10px;
+  padding: 6px 10px;
   box-shadow: var(--shadow);
 }
 
@@ -195,14 +216,8 @@ button {
   background: var(--paper-2);
   border: 2px solid var(--line);
   border-radius: 12px;
-  padding: 10px 18px;
-  margin-bottom: 14px;
-}
-
-.howto h2 {
-  margin: 0 0 4px;
-  font-family: Georgia, serif;
-  font-size: 19px;
+  padding: 6px 18px;
+  margin-bottom: 10px;
 }
 
 .howto ol { margin: 0; padding-left: 22px; }
@@ -220,7 +235,7 @@ button {
   background: var(--paper-2);
   border: 2px solid var(--ink);
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   text-align: left;
   box-shadow: var(--shadow);
   display: flex;
@@ -259,6 +274,61 @@ button {
   border-color: var(--red);
   color: var(--red);
   font-weight: 900;
+}
+
+/* Tier progress bar under the pills, and par pips beside the journey. */
+.progress {
+  position: relative;
+  height: 18px;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+}
+
+.progress-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.par-pips { letter-spacing: 2px; font-size: 13px; }
+.par-pips .pip { color: #cfc4a8; }
+.par-pips .pip.spent { color: var(--amber-dark); }
+
+/* FLIP mirror: the current word written backwards, in ghost tiles. */
+.mirror {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.mirror .tile.small { width: 30px; height: 30px; font-size: 18px; background: #f3ead2; border-style: dashed; }
+
+/* Golden path: the shortest route, named on the win screen. */
+.golden-line {
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--amber-dark);
+  margin: 0 0 4px;
 }
 
 .twist-banner {
@@ -338,6 +408,7 @@ button {
 }
 
 .tile.big { width: 48px; height: 48px; font-size: 28px; }
+.tile.small { width: 30px; height: 30px; font-size: 18px; }
 .tile.lit { background: #ffe1a8; border-color: var(--amber-dark); }
 .tile.input-tile { background: #fff8e6; border-style: dashed; }
 .tile.input-tile.caret { animation: blink 1s steps(2) infinite; }
@@ -404,9 +475,9 @@ button {
 
 .win-title {
   font-family: Georgia, serif;
-  font-size: 36px;
+  font-size: 34px;
   text-align: center;
-  margin: 6px 0 2px;
+  margin: 4px 0 2px;
 }
 
 .win-sub {
@@ -420,14 +491,14 @@ button {
   text-align: center;
   font-size: 38px;
   letter-spacing: 6px;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .star { color: #cfc4a8; }
 .star.on { color: var(--amber-dark); text-shadow: 0 2px 0 rgba(34, 48, 60, 0.25); }
 
 .breakdown {
-  margin: 0 auto 12px;
+  margin: 0 auto 8px;
   border-collapse: collapse;
   background: var(--paper-2);
   border: 2px solid var(--ink);
@@ -437,7 +508,7 @@ button {
 }
 
 .breakdown td {
-  padding: 5px 18px;
+  padding: 4px 18px;
   border-bottom: 1px solid var(--line);
 }
 

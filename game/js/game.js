@@ -153,6 +153,7 @@ export class WordTwist {
       best,
       streak: 0,
       hintsUsed: 0,
+      failedAttempts: 0,
       timeLeft: 0,
       timeLimit: 90,
       timerRunning: false,
@@ -204,6 +205,7 @@ export class WordTwist {
     this.state.chain = [puzzle.start];
     this.state.input = "";
     this.state.hintsUsed = 0;
+    this.state.failedAttempts = 0;
     this.state.timeLimit = tier.timeLimit;
     this.state.timeLeft = tier.timeLimit;
     this.state.solved = null;
@@ -277,6 +279,8 @@ export class WordTwist {
     const word = s.input.trim().toUpperCase();
     const from = this.currentWord();
     const fail = (text) => {
+      s.failedAttempts += 1;
+      if (s.failedAttempts >= 2) text += " Stuck? Press H for a hint.";
       s.feedback = { text, kind: "bad" };
       sfxBad();
       this.emit();
@@ -312,7 +316,8 @@ export class WordTwist {
     const total = SOLVE_BASE + parBonus + timeBonus + streakBonus;
     s.score += total;
     const stars = steps <= s.puzzle.par && s.hintsUsed === 0 ? 3 : steps <= s.puzzle.par + 1 ? 2 : 1;
-    s.solved = { steps, stars, base: SOLVE_BASE, parBonus, timeBonus, streakBonus, total };
+    const golden = s.chain.join(" ") === s.puzzle.solution.join(" ");
+    s.solved = { steps, stars, base: SOLVE_BASE, parBonus, timeBonus, streakBonus, total, golden };
     s.streak += 1;
     s.feedback = { text: `${s.puzzle.target}! Puzzle solved in ${steps} step${steps === 1 ? "" : "s"}.`, kind: "good" };
     sfxWin();
@@ -377,6 +382,20 @@ export class WordTwist {
     this.emit();
   }
 
+  // -- undo: step back one word in the chain, refunding its +20. A wrong
+  // turn is a dead end, not a ruined puzzle: undo keeps the game moving
+  // instead of forcing a skip or a restart.
+  undoStep() {
+    const s = this.state;
+    if (s.screen !== "play" || s.chain.length <= 1) return;
+    const undone = s.chain.pop();
+    s.input = "";
+    s.score = Math.max(0, s.score - STEP_POINTS);
+    s.feedback = { text: `Undid ${undone} (−${STEP_POINTS}) — back to ${this.currentWord()}.`, kind: "info" };
+    sfxClick();
+    this.emit();
+  }
+
   hint() {
     const s = this.state;
     if (s.screen !== "play") return;
@@ -430,7 +449,7 @@ export class WordTwist {
       s.score = 367;
       s.streak = 3;
       s.timeLeft = 67;
-      s.solved = { steps: 4, stars: 3, base: 100, parBonus: 50, timeBonus: 67, streakBonus: 10, total: 227 };
+      s.solved = { steps: 4, stars: 3, base: 100, parBonus: 50, timeBonus: 67, streakBonus: 10, total: 227, golden: true };
       s.screen = "win";
       s.feedback = { text: "WARM! Puzzle solved in 4 steps.", kind: "good" };
     }

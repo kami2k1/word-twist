@@ -70,18 +70,27 @@ function startScreen(state, h) {
       <span class="tier-count">${count} puzzles · ${formatTime(tier.timeLimit)} each</span>
     </button>`;
   }).join("");
+  // A real ladder, played out on the cover: COLD becomes WARM in 4 twists,
+  // one changed letter lit per step — the whole game in one glance.
+  const demo = PUZZLES[1].solution;
+  const ladder = demo
+    .map((word, i) => {
+      const prev = i > 0 ? demo[i - 1] : null;
+      return wordTiles(word, highlightPositions(prev, word, "CHANGE"), "small");
+    })
+    .join(`<span class="ladder-arrow">→</span>`);
   return `<section class="screen start">
     <h1 class="title">WORD<span class="twist-word">TWIST</span></h1>
     <p class="tagline">Twist one word into another — one clever step at a time.</p>
+    <div class="ladder-demo">${ladder}</div>
     <div class="twists">${Object.keys(TWISTS).map(twistCard).join("")}</div>
     <div class="howto">
-      <h2>How to play</h2>
       <ol>
         <li><b>Read the twist card.</b> It is the one rule for this puzzle.</li>
         <li><b>Type a word</b> that follows the twist from the word you are on, and press Enter.</li>
         <li><b>Reach the target</b> in par steps or fewer — beat the clock for bonus points.</li>
       </ol>
-      <p class="controls">Controls: type letters · <b>Enter</b> to play a word · <b>Backspace</b> to fix it · <b>H</b> for a hint (−25) · mouse or touch works too.</p>
+      <p class="controls">Controls: type letters · <b>Enter</b> to play a word · <b>Backspace</b> to fix it · <b>U</b> to undo a step (−20) · <b>H</b> for a hint (−25) · mouse or touch works too.</p>
     </div>
     <div class="tiers">${tiers}</div>
     <button class="big-btn" data-action="play">▶&nbsp; Play — start at Tier 1</button>
@@ -111,6 +120,17 @@ function playScreen(state, h) {
       `<div class="kb-row">${[...row].map((ch) => `<button class="key" data-key="${ch}">${ch}</button>`).join("")}</div>`,
   ).join("");
   const lowTime = s.timeLeft <= 15 ? " low" : "";
+  // Par pips: one dot per par step, filled as the player spends them.
+  const pips = Array.from({ length: p.par }, (_, i) => `<span class="pip${i < stepsUsed ? " spent" : ""}">●</span>`).join("");
+  // Tier progress: how far through this tier the player is.
+  const tierTotal = puzzlesOfTier(tier.id).length;
+  const tierPct = Math.round(((s.puzzleIndex + (s.solved ? 1 : 0)) / tierTotal) * 100);
+  // FLIP mirror: the word you are on, written backwards, so the player can
+  // see at a glance whether it is still a word.
+  const mirror =
+    p.twist === "FLIP"
+      ? `<div class="mirror"><span class="mirror-label">↻ backwards:</span>${wordTiles([...s.chain[s.chain.length - 1]].reverse().join(""), new Set(), "small")}</div>`
+      : "";
   return `<section class="screen play">
     <div class="play-top">
       <span class="pill">Tier ${tier.id} · ${esc(tier.name)} — puzzle ${s.puzzleIndex + 1} of ${puzzlesOfTier(tier.id).length}</span>
@@ -118,6 +138,7 @@ function playScreen(state, h) {
       <span class="pill">Score <b>${s.score}</b></span>
       <span class="pill">Streak <b>×${s.streak}</b></span>
     </div>
+    <div class="progress" title="Tier progress"><span class="progress-fill" style="width:${tierPct}%"></span><span class="progress-label">Tier ${tier.id}: ${s.puzzleIndex + 1}/${tierTotal} puzzles</span></div>
     <div class="twist-banner twist-${p.twist.toLowerCase()}">
       <span class="twist-name big">${esc(twist.name)}</span>
       <span class="twist-rule">${esc(twist.rule)}</span>
@@ -125,10 +146,11 @@ function playScreen(state, h) {
     </div>
     <div class="journey">
       ${wordTiles(p.start, new Set(), "big")}
-      <span class="journey-arrow">→</span>
+      <span class="journey-arrow">${p.twist === "FLIP" ? "↻" : "→"}</span>
       ${wordTiles(p.target, new Set(), "big")}
-      <span class="journey-par">par ${p.par} · ${stepsUsed} step${stepsUsed === 1 ? "" : "s"} so far</span>
+      <span class="journey-par">par ${p.par} · <span class="par-pips">${pips}</span> ${stepsUsed} step${stepsUsed === 1 ? "" : "s"} so far</span>
     </div>
+    ${mirror}
     <div class="chain">${chainRows}</div>
     <div class="input-row" aria-label="Your word">${inputTiles}</div>
     <p class="feedback ${s.feedback.kind}" aria-live="polite">${esc(s.feedback.text)}</p>
@@ -140,6 +162,7 @@ function playScreen(state, h) {
     </div>
     <div class="play-actions">
       <button class="btn" data-action="hint">💡 Hint (−25)</button>
+      <button class="btn" data-action="undo" ${s.chain.length <= 1 ? "disabled" : ""}>↩ Undo (−20)</button>
       <button class="btn" data-action="skip">Skip puzzle</button>
       <button class="btn" data-action="quit">Quit to menu</button>
     </div>
@@ -160,6 +183,7 @@ function winScreen(state, h) {
     <h1 class="win-title">PUZZLE SOLVED!</h1>
     <p class="win-sub">${esc(p.start)} → ${esc(p.target)} · ${esc(TWISTS[p.twist].name)} twist</p>
     <div class="stars">${stars(v.stars)}</div>
+    <p class="golden-line">${v.golden ? "★ Golden path — you found the shortest route!" : `Golden path (${p.par} steps): ${esc(p.solution.join(" → "))} — you took ${v.steps}.`}</p>
     <div class="chain">${chainRows}</div>
     <table class="breakdown">
       <tr><td>Solved the puzzle</td><td>+${v.base}</td></tr>
